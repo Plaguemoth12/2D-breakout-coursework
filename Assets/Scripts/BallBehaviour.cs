@@ -5,24 +5,19 @@ public class BallBehaviour : MonoBehaviour
 float speed = 5f;
 UnityEngine.Vector3 direction;
 bool isPlaying = true;
-
+private Rigidbody2D rb;
 
 void Start()
 {
-      direction = UnityEngine.Vector3.right;
+ float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
+  UnityEngine.Vector3 initialDirection = UnityEngine.Quaternion.Euler(0f, 0f, launchAngle) * UnityEngine.Vector3.down;
+  rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
 }
 
     // Update is called once per frame
 void Update()
     {
-      if (isPlaying)
-      {
-       transform.localPosition += direction * speed * Time.deltaTime;
-      }
-      if (Input.GetKey(KeyCode.Space))
-        {
-          UnityEngine.SceneManagement.SceneManager.LoadScene("Mainlevel");
-        }
+      
     }
 
 void OnCollisionEnter2D(Collision2D collision)
@@ -31,20 +26,39 @@ void OnCollisionEnter2D(Collision2D collision)
     {
         switch (collision.gameObject.name)
       {
-        case "LeftWall":
-        direction = UnityEngine.Vector3.right;
-        break;
-
+       case "LeftWall":
        case "RightWall":
-       direction = UnityEngine.Vector3.left;
+       case "Bat":
+       ContactPoint2D contact = collision.GetContact(0);
+       float offset = contact.point.y - collision.transform.position.y;
+       float batWidth = collision.collider.bounds.size.x / 2f;
+       float normalizedOffset = offset / batWidth;
+       float xDir = (collision.gameObject.name == "Bat") ? 1f : -1f;
+       UnityEngine.Vector2 newDir = new UnityEngine.Vector2(xDir, normalizedOffset).normalized;
        break;
 
        case "LoseZone":
        Debug.Log("You Lose");
-       isPlaying = false;
+       StopBall();
        break;
      } 
+     if (collision.gameObject.CompareTag("Brick"))
+     {
+      Destroy(collision.gameObject);
+     }
    }
   }
+
+void Awake()
+ {
+  rb = GetComponent<Rigidbody2D>();
+ }
+
+private void StopBall()
+   {
+    isPlaying = false;
+    rb.linearVelocity = Vector3.zero;
+  }
+ 
 }
 

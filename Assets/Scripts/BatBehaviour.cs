@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class BatBehaviour : MonoBehaviour
 {
-    float speed = 5f;
+    float speed = 10f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
