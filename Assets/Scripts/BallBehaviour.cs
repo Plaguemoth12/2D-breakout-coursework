@@ -1,11 +1,13 @@
 using UnityEngine;
+using TMPro;
 
 public class BallBehaviour : MonoBehaviour
 {
-float speed = 5f;
+float speed = 8f;
 UnityEngine.Vector3 direction;
 bool isPlaying = true;
 private Rigidbody2D rb;
+
 
 void Start()
 {
@@ -44,7 +46,7 @@ void OnCollisionEnter2D(Collision2D collision)
      } 
      if (collision.gameObject.CompareTag("Brick"))
      {
-      Destroy(collision.gameObject);
+      Destroy(collision.gameObject); 
      }
    }
   }
@@ -59,6 +61,5 @@ private void StopBall()
     isPlaying = false;
     rb.linearVelocity = Vector3.zero;
   }
- 
 }
 

@@ -17,7 +17,7 @@ public class BrickSpawner : MonoBehaviour
         
     }
 
-    private void Awake()
+    void Awake()
     {
         for (int a = 0; a < size.x; a++)
         {
